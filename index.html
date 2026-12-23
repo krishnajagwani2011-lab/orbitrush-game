@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>OrbitRush — Free Neon Arcade Dodge Game</title>
+  <meta name="description" content="Play OrbitRush free in your browser! Dodge neon obstacles, collect coins, grab shields, and beat the high score on mobile or desktop." />
+  <meta property="og:title" content="OrbitRush — Free Neon Arcade Game" />
+  <meta property="og:description" content="Can you beat my high score in OrbitRush? Play free on mobile or desktop!" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23090d16'/><circle cx='50' cy='50' r='28' fill='none' stroke='%2338bdf8' stroke-width='8'/><circle cx='50' cy='50' r='10' fill='%23f59e0b'/></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="config.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="hud-bar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-title">OrbitRush</span>
+        <span class="vip-pill" id="vipBadge" style="display:none;">VIP</span>
+      </div>
+      <div class="hud-stats">
+        <div class="stat-chip">Score: <strong id="scoreVal">0</strong></div>
+        <div class="stat-chip">Best: <strong id="bestVal">0</strong></div>
+        <div class="stat-chip coin-chip">🪙 <strong id="coinsVal">0</strong></div>
+      </div>
+      <div class="hud-actions">
+        <button type="button" class="icon-btn" id="soundBtn" title="Toggle Sound">🔊</button>
+        <button type="button" class="btn-vip" id="openVipBtn">★ VIP Skins</button>
+      </div>
+    </header>
+
+    <!-- Game Stage -->
+    <main class="stage-wrap">
+      <canvas id="gameCanvas" width="480" height="640" aria-label="OrbitRush Arcade Game"></canvas>
+
+      <!-- Start / Game Over Overlay -->
+      <div class="overlay" id="menuOverlay">
+        <div class="overlay-card">
+          <div class="game-badge" id="overlayBadge">100% FREE ARCADE</div>
+          <h1 id="overlayTitle">OrbitRush</h1>
+          <p id="overlayDesc">Move with <strong>Arrow Keys / A-D</strong> or <strong>Drag/Touch</strong>. Dodge red meteors, collect gold coins &amp; power-ups!</p>
+
+          <div class="score-summary" id="scoreSummary" style="display:none;">
+            <div><span>Final Score</span><strong id="finalScore">0</strong></div>
+            <div><span>High Score</span><strong id="finalBest">0</strong></div>
+          </div>
+
+          <div class="skin-picker">
+            <span class="skin-label">Ship Skin:</span>
+            <div class="skin-dots" id="skinDots"></div>
+          </div>
+
+          <div class="overlay-buttons">
+            <button type="button" class="btn-play" id="startBtn">Play Now</button>
+            <button type="button" class="btn-share" id="shareBtn" style="display:none;">Challenge Friends</button>
+          </div>
+          <p class="share-msg" id="shareMsg"></p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Non-intrusive Ad / Sponsor Banner (hidden for VIPs) -->
+    <footer class="ad-banner" id="adBanner">
+      <span class="ad-tag">SPONSORED</span>
+      <span id="adText">Ad Space Available — Connect Google AdSense or Sponsor</span>
+      <a id="adLink" href="#" target="_blank" rel="noopener sponsored">Learn More →</a>
+    </footer>
+  </div>
+
+  <!-- Optional VIP / Support Modal -->
+  <div class="modal-backdrop" id="vipModal" style="display:none;">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="vipModalTitle">
+      <button type="button" class="modal-close" id="closeVipModal" aria-label="Close">×</button>
+      <div class="modal-pill">OPTIONAL CREATOR SUPPORT</div>
+      <h2 id="vipModalTitle">Unlock VIP Skins &amp; Ad-Free Mode</h2>
+      <p class="modal-sub">Game is 100% free to play! Support the creator with a one-time <strong id="vipPriceText">₹49</strong> pass to unlock:</p>
+      <ul class="vip-perks">
+        <li>✓ 3 Exclusive Neon Ship Skins (Cyber Gold, Crimson Nova, Emerald)</li>
+        <li>✓ Clean Ad-Free Experience</li>
+        <li>✓ Directly supports future game updates</li>
+      </ul>
+
+      <a id="vipPayLink" href="#" target="_blank" rel="noopener" class="btn-play btn-block">
+        Pay Online (Razorpay / UPI / Card)
+      </a>
+      <div class="upi-box">
+        Or Pay via UPI: <strong id="vipUpiId">yourname@upi</strong>
+      </div>
+
+      <div class="key-row">
+        <input type="text" id="vipKeyInput" placeholder="Have a VIP key? (e.g. ORBIT-VIP-2026)" />
+        <button type="button" class="btn-activate" id="activateVipBtn">Unlock</button>
+      </div>
+      <p class="key-msg" id="vipKeyMsg"></p>
+    </div>
+  </div>
+</body>
+</html>
